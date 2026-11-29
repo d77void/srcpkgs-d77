@@ -1,13 +1,14 @@
 # Template file for 'pmmac'
 pkgname=pmmac
-version=0.2.0
+version=0.3.0
 revision=1
 build_style=gnu-makefile
 wrksrc="pmMac-${version}"
 hostmakedepends="gtk-update-icon-cache tar"
 # Install a compatible Quickshell separately, as with ATG. NetworkManager
 # is optional so the package works with existing network configurations,
-# and so is Ollama for the assistant. pmMac Files uses wl-clipboard for
+# and so are Ollama for the assistant, BlueZ for the Bluetooth panel and
+# wtype for typing emoji. pmMac Files uses wl-clipboard for
 # the clipboard, udisks2 to mount drives, and xdg-utils for Open With.
 depends="python3 gtk+3 qsd77 awww matugen pipewire brightnessctl
  power-profiles-daemon upower amorphis curl wl-clipboard udisks2 xdg-utils"
@@ -20,7 +21,7 @@ _whitesur_rev=73d8040da51a9ed74e47c7366e7e9ff437601a5c
 _whitesur_archive="whitesur-icon-theme-${_whitesur_rev}.tar.gz"
 distfiles="https://github.com/d77void/pmMac/archive/refs/tags/${version}.tar.gz
  https://codeload.github.com/vinceliuice/WhiteSur-icon-theme/tar.gz/${_whitesur_rev}>${_whitesur_archive}"
-checksum="4945cbbe3410d19a41d43448564fe99e9d47e5633c042908d74c09a70a610da2
+checksum="77c59eb97cbdc2abb72e5871a3388bff348cb7eafcfa669d0fd76b7b7ef03340
  96661649071d8a9664b40d42abea75286175234473106156e9a4b25f54e6cb0c"
 skip_extraction="${_whitesur_archive}"
 repository=d77
