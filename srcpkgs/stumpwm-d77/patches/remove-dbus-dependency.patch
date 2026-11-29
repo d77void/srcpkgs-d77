@@ -1,0 +1,77 @@
+--- a/stumpwm.asd
++++ b/stumpwm.asd
+@@ -17,8 +17,7 @@
+                #:clx
+                #:sb-posix
+                #:sb-introspect
+-               #:dynamic-mixins-swm
+-               #:dbus)
++               #:dynamic-mixins-swm)
+   :components ((:file "package")
+                (:file "debug")
+                (:file "primitives")
+--- a/poweroff.lisp
++++ b/poweroff.lisp
+@@ -35,56 +35,11 @@
+     (run-shell-command cmd)))
+ 
+ (defcommand suspend () ()
+-  "Suspends the system."
+-  #+linux
+-  (dbus:with-open-bus (bus (dbus:system-server-addresses))
+-    (cond
+-      ((find "org.freedesktop.login1" (dbus:list-names bus) :test #'string=)
+-       (dbus:with-introspected-object (login bus "/org/freedesktop/login1" "org.freedesktop.login1")
+-         (if (string= "yes" (login "org.freedesktop.login1.Manager" "CanSuspend"))
+-             (login "org.freedesktop.login1.Manager" "Suspend" nil)
+-             (message "^1ERROR:~%Suspend is not available on your system.^*"))))
+-      ((= 0 (sb-posix:geteuid))
+-       (with-open-file (state #P"/sys/power/state" :direction :io :if-exists :supersede)
+-         (if (search "mem" (read-line state) :test #'string=)
+-             (write-string "mem" state)
+-             (message "^1ERROR:~%Suspend is not available on your system.^*"))))
+-      (t
+-       (message "^1ERROR:~%Suspend is not available on your system.^*"))))
+-  #+bsd
+-  (dbus:with-open-bus (bus (dbus:system-server-addresses))
+-    (if (find "org.freedesktop.ConsoleKit" (list-names bus) :test #'string=)
+-        (dbus:with-introspected-object (login bus "/org/freedesktop/ConsoleKit" "org.freedesktop.ConsoleKit")
+-          (if (string= "yes" (login "org.freedesktop.login1.Manager" "CanSuspend"))
+-              (login "org.freedesktop.ConsoleKit.Manager" "Suspend" nil)
+-              (message "^1ERROR:~%Suspend is not available on your system.^*")))
+-        (message "^1ERROR:~%Suspend is not available on your system.^*"))))
++  "Suspends the system through logind (elogind)."
++  #+(or bsd linux)
++  (run-shell-command "loginctl suspend"))
+ 
+ (defcommand hibernate () ()
+-  "Hibernates the system."
+-  #+linux
+-  (dbus:with-open-bus (bus (dbus:system-server-addresses))
+-    (cond
+-      ((find "org.freedesktop.login1" (dbus:list-names bus) :test #'string=)
+-       (dbus:with-introspected-object (login bus "/org/freedesktop/login1" "org.freedesktop.login1")
+-         (if (string= "yes" (login "org.freedesktop.login1.Manager" "CanHibernate"))
+-             (login "org.freedesktop.login1.Manager" "Hibernate" nil)
+-             (message "^1ERROR:~%Hibernate is not available on your system.^*"))))
+-      ((= 0 (sb-posix:geteuid))
+-       (with-open-file (state #P"/sys/power/state" :direction :io :if-exists :supersede)
+-         (if (search "disk" (read-line state) :test #'string=)
+-             (with-open-file (disk #P"/sys/power/disk" :direction :output :if-exists :supersede)
+-               (write-string "platform" disk)
+-               (write-string "disk" state))
+-             (message "^1ERROR:~%Hibernate is not available on your system.^*"))))
+-      (t
+-       (message "^1ERROR:~%Hibernate is not available on your system.^*"))))
+-  #+bsd
+-  (dbus:with-open-bus (bus (dbus:system-server-addresses))
+-    (if (find "org.freedesktop.ConsoleKit" (list-names bus) :test #'string=)
+-        (dbus:with-introspected-object (login bus "/org/freedesktop/ConsoleKit" "org.freedesktop.ConsoleKit")
+-          (if (string= "yes" (login "org.freedesktop.login1.Manager" "CanHibernate"))
+-              (login "org.freedesktop.ConsoleKit.Manager" "Hibernate" nil)
+-              (message "^1ERROR:~%Hibernate is not available on your system.^*")))
+-        (message "^1ERROR:~%Hibernate is not available on your system.^*"))))
+-
++  "Hibernates the system through logind (elogind)."
++  #+(or bsd linux)
++  (run-shell-command "loginctl hibernate"))

@@ -1,0 +1,24 @@
+From 553b83b1a77926aec235cc4f56ad4f37acadf903 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Daniel=20Kochma=C5=84ski?= <daniel@turtleware.eu>
+Date: Fri, 2 Oct 2026 13:05:57 +0200
+Subject: [PATCH] translate: keycode->character: fix bad function type
+ declaration
+
+Fixes #215.
+---
+ translate.lisp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/clx/translate.lisp b/clx/translate.lisp
+index 0b0d7a8..4ee04a2 100644
+--- a/clx/translate.lisp
++++ b/clx/translate.lisp
+@@ -453,7 +453,7 @@
+ 	   (type card8 keycode)
+ 	   (type card16 state)
+ 	   (type (or null card8) keysym-index)
+-	   (type (or null (function (base-char card16 generalized-boolean card8) card8))
++	   (type (or null (function (display card8 card16) card8))
+ 		 keysym-index-function))
+   (declare (clx-values (or null character)))
+   (let* ((index (or keysym-index
