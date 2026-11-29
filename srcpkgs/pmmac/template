@@ -1,6 +1,6 @@
 # Template file for 'pmmac'
 pkgname=pmmac
-version=0.3.1
+version=0.3.2
 revision=1
 build_style=gnu-makefile
 wrksrc="pmMac-${version}"
@@ -10,7 +10,7 @@ hostmakedepends="gtk-update-icon-cache tar"
 # and so are Ollama for the assistant, BlueZ for the Bluetooth panel and
 # wtype for typing emoji. pmMac Files uses wl-clipboard for
 # the clipboard, udisks2 to mount drives, and xdg-utils for Open With.
-depends="python3 gtk+3 qsd77 awww matugen pipewire brightnessctl
+depends="python3 gtk+3 qsd77 awww matugen pipewire brightnessctl wlsunset
  power-profiles-daemon upower amorphis curl wl-clipboard udisks2 xdg-utils"
 short_desc="A macOS-inspired desktop shell for Niri and Quickshell"
 maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
@@ -21,7 +21,7 @@ _whitesur_rev=73d8040da51a9ed74e47c7366e7e9ff437601a5c
 _whitesur_archive="whitesur-icon-theme-${_whitesur_rev}.tar.gz"
 distfiles="https://github.com/d77void/pmMac/archive/refs/tags/${version}.tar.gz
  https://codeload.github.com/vinceliuice/WhiteSur-icon-theme/tar.gz/${_whitesur_rev}>${_whitesur_archive}"
-checksum="707c054cf7b444103381fdc3d6bb9c0342cd66a3d6591190a7190aa3981346a8
+checksum="393d828d01d31a68e986a0176219ed8fdf8f04c87c36db3d7913298852876c1e
  96661649071d8a9664b40d42abea75286175234473106156e9a4b25f54e6cb0c"
 skip_extraction="${_whitesur_archive}"
 repository=d77
