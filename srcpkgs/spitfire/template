@@ -1,6 +1,6 @@
 # Template file for 'spitfire'
 pkgname=spitfire
-version=0.9.6
+version=0.9.7
 revision=1
 build_style=cargo
 # Same feature set the project's own `make install` builds with — see the
@@ -16,7 +16,7 @@ maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
 license="MIT"
 homepage="https://github.com/dani-77/spitfire"
 distfiles="https://github.com/dani-77/spitfire/archive/refs/tags/v${version}.tar.gz"
-checksum=516e21abd333d666af01b8a9faef3aac56096acba61cb38c83807df5f177cf7b
+checksum=7458afbe54821641c229248abdf7088645a7013e8fe030e9d6090fcb9a8be58b
 # Config file installed under /etc, not something xbps should ever
 # overwrite silently on upgrade.
 conf_files="/etc/xdg-desktop-portal/spitfire-portals.conf"
