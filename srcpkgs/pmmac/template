@@ -1,6 +1,6 @@
 # Template file for 'pmmac'
 pkgname=pmmac
-version=0.4.1
+version=0.4.2
 revision=1
 build_style=gnu-makefile
 wrksrc="pmMac-${version}"
@@ -22,7 +22,7 @@ _whitesur_rev=73d8040da51a9ed74e47c7366e7e9ff437601a5c
 _whitesur_archive="whitesur-icon-theme-${_whitesur_rev}.tar.gz"
 distfiles="https://github.com/d77void/pmMac/archive/refs/tags/${version}.tar.gz
  https://codeload.github.com/vinceliuice/WhiteSur-icon-theme/tar.gz/${_whitesur_rev}>${_whitesur_archive}"
-checksum="3e555911c571cc14edebfd8f4232552ee805c38a21e01a5ca1daff7c8f62bc1f
+checksum="58b06c82921f848a06b68fb16ac85e67864aff62b8d0226d3894b5a2f9e53f1c
  96661649071d8a9664b40d42abea75286175234473106156e9a4b25f54e6cb0c"
 skip_extraction="${_whitesur_archive}"
 repository=d77
