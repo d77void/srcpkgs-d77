@@ -1,6 +1,6 @@
 # Template file for 'mango'
 pkgname=mango
-version=0.19.4
+version=0.19.8
 revision=1
 conf_files="/etc/mango/config.conf"
 build_style=meson
@@ -15,7 +15,7 @@ license="GPL-3.0-or-later"
 homepage="https://mangowm.github.io/"
 changelog="https://github.com/mangowm/mango/releases/tag/${version}"
 distfiles="https://github.com/mangowm/mango/archive/refs/tags/${version}.tar.gz"
-checksum=c4573ab52e76d38850d2b5e6982fcf16ee1f664cb327bd88a5b05f26676642fa
+checksum=9462f95b1ef7680b9b65c08ac1fb659f8d97ac0ee3b8fe095b63a432f089e189
 repository=d77
 
 build_options="xwayland"

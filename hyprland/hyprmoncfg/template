@@ -1,6 +1,6 @@
 # Template file for 'hyprmoncfg'
 pkgname=hyprmoncfg
-version=1.30.0
+version=1.30.1
 revision=1
 build_style=go
 go_import_path=github.com/crmne/hyprmoncfg
@@ -11,7 +11,7 @@ maintainer="Kirilla39 <kirill39.pesin@ya.ru>"
 license="MIT"
 homepage="https://github.com/crmne/hyprmoncfg/"
 distfiles="https://github.com/crmne/hyprmoncfg/archive/v${version}.tar.gz"
-checksum=1690ece4357f1313456d26d5cd5325c44494c7bd614d8fcd8f87b02ad4e85870
+checksum=c5c03dc5ae1496db51755d41867b318fde9b1b6f8430354a9b98cd2093bb29f4
 repository=hypr-d77
 
 post_install() {
