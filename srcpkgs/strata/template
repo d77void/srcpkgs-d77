@@ -6,7 +6,7 @@ build_style=cargo
 hostmakedepends="pkg-config glib-devel"
 makedepends="gtk4-devel gtksourceview5-devel poppler-glib-devel gstreamer1-devel
  gst-plugins-base1-devel fontconfig-devel libzstd-devel cairo-devel pango-devel
- gdk-pixbuf-devel"
+ gdk-pixbuf-devel oniguruma-devel"
 # Runtime helpers, as listed in upstream's packaging/aur/PKGBUILD.in:
 # bubblewrap sandboxes the preview parsers, gvfs backs network locations,
 # librsvg's pixbuf loader renders SVG previews.
@@ -19,6 +19,10 @@ changelog="https://github.com/lgse/strata/releases/tag/v${version}"
 distfiles="https://github.com/lgse/strata/archive/refs/tags/v${version}.tar.gz"
 checksum=ffdff2382e114fd1822ddfff44fd6701ec6ba88c89a231fe3637ab665e2b47ef
 repository=d77
+# Upstream pins rust-version to its own toolchain (1.99.1); Void ships
+# 1.99.0 and a point release adds no language features.
+make_build_args="--ignore-rust-version"
+make_install_args="--path . --ignore-rust-version"
 
 # build.rs reads these:
 #  - STRATA_UPDATER=disabled: no built-in self-updater, xbps owns updates
@@ -26,7 +30,7 @@ repository=d77
 #  - STRATA_BUILD_COMMIT: the commit of the v${version} tag, so build.rs
 #    doesn't need a git checkout to stamp the version;
 #  - ZSTD_SYS_USE_PKG_CONFIG: link the system libzstd.
-_commit=491e6ba9735e821f9f49910ffd2582076196865c
+_commit=452880666a43a27dacbb080b9a36e6b7e6ec6815
 export STRATA_UPDATER=disabled
 export STRATA_BUILD_COMMIT="${_commit}"
 export ZSTD_SYS_USE_PKG_CONFIG=1
