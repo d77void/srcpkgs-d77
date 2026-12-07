@@ -1,7 +1,7 @@
 # Template file for 'hyprgraphics'
 pkgname=hyprgraphics
-version=0.7.0
-revision=2
+version=0.8.0
+revision=1
 build_style=cmake
 configure_args="--no-warn-unused-cli"
 hostmakedepends="cmake pkgconf"
@@ -13,7 +13,7 @@ maintainer="Nizarjh <chel773@tutamail.com>"
 license="BSD-3-Clause"
 homepage="https://github.com/hyprwm/hyprgraphics"
 distfiles="https://github.com/hyprwm/hyprgraphics/archive/refs/tags/v${version}.tar.gz"
-checksum=fea19225b0bf46912e8a78f3ab35aa1680f5517c6c207b997ac4b4f088de1a02
+checksum=5e460b1d9750b5345d4a8510bcbe91c89d30489c7f8ca29787a980d88874cd91
 repository=hypr-d77
 make_check=no # cant run in sandbox
 
