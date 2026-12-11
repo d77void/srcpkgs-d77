@@ -18,12 +18,12 @@
 # https://github.com/d77void/vendored-assets since it isn't otherwise
 # fetchable as a standalone, appropriately-sized distfile.
 pkgname=mullvad-browser
-version=16.0.3
+version=16.0.4
 revision=1
 # head of the mullvad-browser-${_esrver}esr-16.0-1 branch; the GitHub mirror
 # no longer carries the per-build tags
-_esrver=153.8.0
-_commit=d049dd26e9836b8ae025b2addc44ad52672c84ac
+_esrver=153.9.0
+_commit=9748ed6c4d6c9a8df756fbeb2a3628896618d848
 _fontsrel=mullvadbrowser-noto-fonts-2
 _fontsfile=mullvadbrowser-noto-fonts-20261104.tar.zst
 _llvmver=23
@@ -45,7 +45,7 @@ homepage="https://mullvad.net/browser"
 changelog="https://github.com/mullvad/mullvad-browser/releases/tag/${version}"
 distfiles="https://github.com/mullvad/mullvad-browser/archive/${_commit}.tar.gz
  https://github.com/d77void/vendored-assets/releases/download/${_fontsrel}/${_fontsfile}"
-checksum="a6ccb0793bf1d246b62fe2cb9472f7161712e53335c20b647adae3651790cea9
+checksum="487f7802974121d271d2f20b143e0bbe1cb3f2f5cf86177d0edcc9ad6084a737
  af9898be5745ac3d246d4259f02d82f9f767cd4d375a48b109e37ec4535fd9f0"
 skip_extraction="${_fontsfile}"
 lib32disabled=yes
