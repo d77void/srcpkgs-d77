@@ -1,6 +1,6 @@
 # Template file for 'strata'
 pkgname=strata
-version=1.3.0
+version=1.3.1
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config glib-devel"
@@ -17,7 +17,7 @@ license="MIT"
 homepage="https://stratafiles.io/"
 changelog="https://github.com/lgse/strata/releases/tag/v${version}"
 distfiles="https://github.com/lgse/strata/archive/refs/tags/v${version}.tar.gz"
-checksum=ffdff2382e114fd1822ddfff44fd6701ec6ba88c89a231fe3637ab665e2b47ef
+checksum=c11919e7ad48cfaf800c65a7ccea2752dd4311787ed2a79e3c62d41600cb92e5
 repository=d77
 # Upstream pins rust-version to its own toolchain (1.99.1); Void ships
 # 1.99.0 and a point release adds no language features.

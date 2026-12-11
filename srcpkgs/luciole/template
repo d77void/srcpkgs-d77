@@ -1,6 +1,6 @@
 # Template file for 'luciole'
 pkgname=luciole
-version=1.0.0
+version=1.1.0
 revision=1
 build_style=meson
 configure_args="-Dtests=disabled -Dnative_optimizations=false
@@ -18,5 +18,5 @@ maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
 license="MIT"
 homepage="https://github.com/noctalia-dev/luciole"
 distfiles="https://github.com/noctalia-dev/luciole/archive/refs/tags/v${version}.tar.gz"
-checksum=024324a26a445ee009e6363c702c669dc2ea383b2148cf37000b3277ebf8a61f
+checksum=cb87975e25f1e5108dafbd5671acc1618e33c511744c042815edefa1956665cb
 repository=d77
