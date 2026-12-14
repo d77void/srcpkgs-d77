@@ -1,0 +1,53 @@
+# Template file for 'dux-edit'
+pkgname=dux-edit
+version=0.2.3
+revision=1
+archs="x86_64 x86_64-musl"
+build_style=go
+build_helper="qemu"
+build_wrksrc="core"
+go_import_path="github.com/duxlabs-dev/dux-edit/core"
+go_package="${go_import_path}/cmd/dux-edit"
+go_build_tags="withshell"
+go_ldflags="-X main.Version=${version}"
+# The binary loads libdux-qt-base.so.0 at runtime, so it is not picked up
+# as a shlib dependency: keep it listed here.
+depends="dux-qt-base>=0.4.3 qt6-declarative"
+short_desc="Text and document editor from Dux Labs"
+maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
+license="MIT"
+homepage="https://duxlabs.dev"
+changelog="https://github.com/duxlabs-dev/dux-edit/releases/tag/v${version}"
+# The release tarball (unlike the GitHub archive) ships the dux-qml-common
+# submodule and the vendored Go modules.
+distfiles="https://github.com/duxlabs-dev/dux-edit/releases/download/v${version}/dux-edit-${version}.tar.gz"
+checksum=eb8b9fbec4f62632bfda25a2a7da1e8b4980db635585c8180c74c3d3d938a3d2
+repository=d77
+
+pre_build() {
+	# Embed the QML UI in the binary. Mirrors 'make sync-shell' (core/Makefile):
+	# cp -L dereferences the DCommon symlink into dux-qml-common, as go:embed
+	# rejects symlinks.
+	rm -rf internal/shellembed/dist
+	cp -aL "${wrksrc}/quickshell" internal/shellembed/dist
+	rm -rf internal/shellembed/dist/tests
+	rm -f internal/shellembed/dist/.qmlls.ini \
+		internal/shellembed/dist/translations/extract_translations.py
+}
+
+post_install() {
+	ln -sf dux-edit "${DESTDIR}/usr/bin/dedit"
+
+	vinstall "${wrksrc}/assets/dev.duxlabs.edit.desktop" 644 usr/share/applications
+	vinstall "${wrksrc}/assets/dev.duxlabs.edit.svg" 644 usr/share/icons/hicolor/scalable/apps
+	vinstall "${wrksrc}/assets/dev.duxlabs.edit.metainfo.xml" 644 usr/share/metainfo
+	vinstall "${wrksrc}/assets/dev.duxlabs.edit.policy" 644 usr/share/polkit-1/actions
+
+	for sh in bash fish zsh; do
+		vtargetrun "${DESTDIR}/usr/bin/dux-edit" completion "$sh" > "dux-edit.$sh"
+		vcompletion "dux-edit.$sh" "$sh" dux-edit
+	done
+
+	vdoc "${wrksrc}/README.md"
+	vlicense "${wrksrc}/LICENSE"
+}
