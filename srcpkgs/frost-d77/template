@@ -1,11 +1,11 @@
 # Template file for 'frost-d77'
 pkgname=frost-d77
 version=0.2.5
-revision=1
+revision=2
 build_style=cargo
 hostmakedepends="pkg-config"
 makedepends="wayland-devel libxkbcommon-devel fontconfig-devel freetype-devel pam-devel"
-depends="wayland libxkbcommon pam-libs glib cliphist wl-clipboard xdg-utils eww dgop"
+depends="wayland libxkbcommon pam-libs glib cliphist wl-clipboard xdg-utils eww dux-gop"
 short_desc="Wayland desktop shell and session locker written in Rust"
 maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
 license="MIT"

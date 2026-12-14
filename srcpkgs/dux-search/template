@@ -1,0 +1,35 @@
+# Template file for 'dux-search'
+pkgname=dux-search
+version=2.1.1
+revision=1
+archs="x86_64 x86_64-musl"
+build_style=gnu-makefile
+make_build_args="VERSION=${version}"
+build_helper="qemu"
+hostmakedepends="go"
+short_desc="Fast, configurable filesystem search with fuzzy matching"
+maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
+license="MIT"
+homepage="https://github.com/duxlabs-dev/dux-search"
+changelog="https://github.com/duxlabs-dev/dux-search/releases/tag/v${version}"
+distfiles="https://github.com/duxlabs-dev/dux-search/archive/refs/tags/v${version}.tar.gz"
+checksum=dc325cec0303a87bee0f611308f71840ae9507e7db87cb7cec8b46ae4f0e5cda
+# Renamed upstream from danksearch (the binary keeps its name)
+replaces="danksearch>=0"
+provides="danksearch-${version}_${revision}"
+repository=d77
+
+do_install() {
+	vsv dsearch
+	vbin bin/dsearch
+	vlicense LICENSE
+	vdoc README.md
+	vinstall "${FILESDIR}/config.example.toml" 644 usr/share/examples/dux-search
+}
+
+post_install() {
+	for sh in bash fish zsh; do
+	vtargetrun bin/dsearch completion "$sh" > "dsearch.$sh"
+	vcompletion "dsearch.$sh" "$sh" dsearch
+	done
+}

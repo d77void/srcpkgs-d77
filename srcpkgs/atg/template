@@ -1,7 +1,7 @@
 # Template file for 'atg'
 pkgname=atg
 version=0.1.5
-revision=1
+revision=2
 build_style=gnu-makefile
 makedepends="libX11-devel"
 # quickshell is required at runtime but intentionally NOT listed in depends=:
@@ -10,7 +10,7 @@ makedepends="libX11-devel"
 # Network status uses NetworkManager (through Quickshell.Networking) and the
 # network button opens nmtui; it is not pulled in here so it doesn't replace
 # whatever network setup is in use.
-depends="bash curl feh jq util-linux python3 xrandr ImageMagick matugen eww dgop
+depends="bash curl feh jq util-linux python3 xrandr ImageMagick matugen eww dux-gop
  pulseaudio-utils brightnessctl power-profiles-daemon upower amorphis"
 short_desc="At the Gates, a Quickshell desktop shell for Xorg and wmd77"
 maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"

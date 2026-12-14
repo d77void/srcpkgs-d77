@@ -4,7 +4,7 @@
 # config, not a regular user's). Copy this there and adjust the path(s)
 # below to whichever user's home you want indexed.
 #
-#   install -Dm644 /usr/share/examples/danksearch/config.example.toml \
+#   install -Dm644 /usr/share/examples/dux-search/config.example.toml \
 #       /root/.config/danksearch/config.toml
 
 index_path = "/root/.cache/danksearch/index"

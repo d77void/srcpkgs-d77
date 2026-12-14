@@ -1,0 +1,33 @@
+# Template file for 'dux-gop'
+pkgname=dux-gop
+version=2.1.1
+revision=1
+archs="x86_64 x86_64-musl"
+build_style=gnu-makefile
+make_build_args="VERSION=${version}"
+build_helper="qemu"
+hostmakedepends="go"
+short_desc="API & CLI for System & Process Monitoring"
+maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
+license="MIT"
+homepage="https://github.com/duxlabs-dev/dux-gop"
+changelog="https://github.com/duxlabs-dev/dux-gop/releases/tag/v${version}"
+distfiles="https://github.com/duxlabs-dev/dux-gop/archive/refs/tags/v${version}.tar.gz"
+checksum=6577264abfecedd239062e61f46e838f265dd4fd9244381a28bfddc98fb2def7
+# Renamed upstream from dgop (the binary keeps its name)
+replaces="dgop>=0"
+provides="dgop-${version}_${revision}"
+repository=d77
+
+do_install() {
+	vbin bin/dgop
+	vbin bin/dgop dankgop
+	vlicense LICENSE
+	vdoc README.md
+}
+post_install() {
+	for sh in bash fish zsh; do
+	vtargetrun bin/dgop completion "$sh" > "dankgop.$sh"
+	vcompletion "dankgop.$sh" "$sh" dankgop
+	done
+}

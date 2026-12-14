@@ -2,11 +2,11 @@
 # See void/README.md in the fabric-d77 repo for how to build this with xbps-src.
 pkgname=fabric-d77
 version=1.6.1
-revision=1
+revision=2
 depends="python3 python3-gobject python3-cairo python3-cffi python3-click
  python3-loguru python3-Pillow python3-psutil python3-rapidfuzz
  python3-requests python3-setproctitle python3-six python3-pam python3-thefuzz
- fabric gtk-session-lock alsa-utils brightnessctl matugen eww dgop"
+ fabric gtk-session-lock alsa-utils brightnessctl matugen eww dux-gop"
 short_desc="GTK desktop shell for Wayland compositors, built on Fabric"
 maintainer="Daniel Azevedo <daniazevedo77@gmail.com>"
 license="MIT"

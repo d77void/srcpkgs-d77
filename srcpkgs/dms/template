@@ -19,7 +19,7 @@ changelog="https://github.com/duxlabs-dev/dux-shell/releases/tag/v${version}"
 # ../dux-qml-common/DCommon); GitHub tarballs don't include submodule
 # content, so fetch it separately at the commit pinned by the v${version}
 # tag (see: git ls-tree v${version} dux-qml-common) and unpack it into
-# place. Same submodule/approach as srcpkgs/dankcalendar.
+# place. Same submodule/approach as srcpkgs/dux-calendar.
 _duxcommon_commit=0877466a25b8e191a865bf75d0e500de6351ae04
 distfiles="https://github.com/duxlabs-dev/dux-shell/archive/refs/tags/v${version}.tar.gz
  https://github.com/duxlabs-dev/dux-qml-common/archive/${_duxcommon_commit}.tar.gz>dux-qml-common-${_duxcommon_commit}.tar.gz"
