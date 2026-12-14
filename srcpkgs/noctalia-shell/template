@@ -1,6 +1,6 @@
 # Template file for 'noctalia-shell'
 pkgname=noctalia-shell
-version=5.7.0
+version=5.8.0
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=meson
@@ -21,7 +21,7 @@ license="MIT"
 homepage="https://github.com/noctalia-dev/noctalia"
 changelog="https://github.com/noctalia-dev/noctalia/releases/tag/v${version}"
 distfiles="https://github.com/noctalia-dev/${pkgname}/releases/download/v${version}/noctalia-v${version}.tar.gz"
-checksum=9e5416a4a186be81f31cbff56f52e1131dff7fcd7a6a11e31e201279d015adc6
+checksum=b679cdf0245aecaaa4e988a74481fd65a2f21bd4a5442cedd7ee7d19a171430a
 CXXFLAGS+=" -std=c++23"
 repository=d77
 
