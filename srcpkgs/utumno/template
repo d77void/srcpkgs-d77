@@ -1,7 +1,7 @@
 # Template file for 'utumno'
 pkgname=utumno
 version=0.5.3
-revision=2
+revision=3
 build_style=gnu-makefile
 hostmakedepends="make rsync"
 makedepends="wayland-devel"
@@ -12,7 +12,7 @@ makedepends="wayland-devel"
 # optional dependencies, and an unversioned one never holds back upgrades.
 # iw: Wi-Fi SSID in the dashboard. Optional extras (cmus, ffmpeg, tmux,
 # lm_sensors, greetd, dwl...) are listed in doc/README.md.
-depends="power-profiles-daemon alsa-utils alsa-tools brightnessctl wireless_tools iw curl matugen eww dux-gop"
+depends="power-profiles-daemon alsa-utils alsa-tools brightnessctl wireless_tools iw curl matugen eww atop"
 short_desc="Quickshell desktop shell for wayland compositors"
 maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
 license="MIT"

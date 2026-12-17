@@ -1,13 +1,13 @@
 # Template file for 'helium-d77'
 pkgname=helium-d77
 version=0.5.1
-revision=2
+revision=3
 build_style=cargo
 hostmakedepends="pkg-config"
 makedepends="wayland-devel libxkbcommon-devel fontconfig-devel freetype-devel pam-devel"
 # xbps has no optional dependencies, and unversioned ones never hold back
 # upgrades. helium-osd calls amixer, brightnessctl and powerprofilesctl.
-depends="pam-libs wl-clipboard alsa-utils brightnessctl power-profiles-daemon eww dux-gop"
+depends="pam-libs wl-clipboard alsa-utils brightnessctl power-profiles-daemon eww atop"
 short_desc="Wayland shell built with the Helium shell framework"
 maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
 license="MIT"
