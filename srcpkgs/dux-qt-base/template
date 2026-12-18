@@ -1,6 +1,6 @@
 # Template file for 'dux-qt-base'
 pkgname=dux-qt-base
-version=0.4.80
+version=0.4.83
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=cmake
@@ -22,7 +22,7 @@ license="LGPL-3.0-only"
 homepage="https://github.com/duxlabs-dev/dux-qt-base"
 changelog="https://github.com/duxlabs-dev/dux-qt-base/releases/tag/v${version}"
 distfiles="https://github.com/duxlabs-dev/dux-qt-base/archive/refs/tags/v${version}.tar.gz"
-checksum=a2531bce72277a50484f0475b1db69a0a259a3d2cdcbebbfe1da5b24b8a5f268
+checksum=fc5a4c0a597d3b36c52dbac9391042699041f42df1ac4b0e7a747614c0787730
 repository=d77
 # Links against Qt private APIs (like quickshell): revbump on every qt6 update.
 
