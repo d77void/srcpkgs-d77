@@ -1,6 +1,6 @@
 # Template file for 'dux-search'
 pkgname=dux-search
-version=2.1.1
+version=2.2.1
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=gnu-makefile
@@ -13,7 +13,7 @@ license="MIT"
 homepage="https://github.com/duxlabs-dev/dux-search"
 changelog="https://github.com/duxlabs-dev/dux-search/releases/tag/v${version}"
 distfiles="https://github.com/duxlabs-dev/dux-search/archive/refs/tags/v${version}.tar.gz"
-checksum=dc325cec0303a87bee0f611308f71840ae9507e7db87cb7cec8b46ae4f0e5cda
+checksum=909ae3abfc3553266735b5acc37e2f968f89b142be37c830344f72b961ef3fb3
 # Renamed upstream from danksearch (the binary keeps its name)
 replaces="danksearch>=0"
 provides="danksearch-${version}_${revision}"

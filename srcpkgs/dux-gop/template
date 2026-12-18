@@ -1,6 +1,6 @@
 # Template file for 'dux-gop'
 pkgname=dux-gop
-version=2.1.1
+version=2.2.1
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=gnu-makefile
@@ -13,7 +13,7 @@ license="MIT"
 homepage="https://github.com/duxlabs-dev/dux-gop"
 changelog="https://github.com/duxlabs-dev/dux-gop/releases/tag/v${version}"
 distfiles="https://github.com/duxlabs-dev/dux-gop/archive/refs/tags/v${version}.tar.gz"
-checksum=6577264abfecedd239062e61f46e838f265dd4fd9244381a28bfddc98fb2def7
+checksum=d21cf48a3e62925347d8d98932f9570f29622bd30703d7baedeb85a5a03bb695
 # Renamed upstream from dgop (the binary keeps its name)
 replaces="dgop>=0"
 provides="dgop-${version}_${revision}"

@@ -1,6 +1,6 @@
 # Template file for 'dux-calendar'
 pkgname=dux-calendar
-version=2.1.2
+version=2.2.1
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=gnu-makefile
@@ -18,11 +18,11 @@ changelog="https://github.com/duxlabs-dev/dux-calendar/releases/tag/v${version}"
 # dux-qml-common is a git submodule; GitHub tarballs don't include submodule
 # content, so fetch it separately at the commit pinned by the v${version} tag
 # (see: git ls-tree v${version} dux-qml-common) and unpack it into place.
-_duxcommon_commit=b78c6fc861bcf1955d3db0c016779886add1f207
+_duxcommon_commit=e34fbea8972dfa64049ffc4cfd009d94cde0ee9e
 distfiles="https://github.com/duxlabs-dev/dux-calendar/archive/refs/tags/v${version}.tar.gz
  https://github.com/duxlabs-dev/dux-qml-common/archive/${_duxcommon_commit}.tar.gz>dux-qml-common-${_duxcommon_commit}.tar.gz"
-checksum="2728a8c7f4eb3c127f7c0a34c0fccd9b7f3190d2c97d8006164159a9a4087e3a
- 01ae26e1ab6329df239395909b5a21066ee74f740cf37a7b5337d121be7873bf"
+checksum="f0d9fda1ff003cd8f01d041a1a46263f6bf73f5b43fe32afd379fb0d82056e41
+ 03d26ff696bf6aba7f9e30531d31ec2d9e9a7e8b0a4bd12721817906cde6766b"
 skip_extraction="dux-qml-common-${_duxcommon_commit}.tar.gz"
 # Renamed upstream from dankcalendar (the binary keeps its name)
 replaces="dankcalendar>=0"
