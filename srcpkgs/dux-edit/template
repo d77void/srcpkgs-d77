@@ -1,18 +1,18 @@
 # Template file for 'dux-edit'
 pkgname=dux-edit
-version=0.2.3
+version=2.2.1
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=go
 build_helper="qemu"
 build_wrksrc="core"
 go_import_path="github.com/duxlabs-dev/dux-edit/core"
-go_package="${go_import_path}/cmd/dux-edit"
+go_package="${go_import_path}/cmd/dedit"
 go_build_tags="withshell"
 go_ldflags="-X main.Version=${version}"
-# The binary loads libdux-qt-base.so.0 at runtime, so it is not picked up
+# The binary loads libdux-qt-runtime.so.0 at runtime, so it is not picked up
 # as a shlib dependency: keep it listed here.
-depends="dux-qt-base>=0.4.3 qt6-declarative"
+depends="dux-qt-runtime>=0.4.3 qt6-declarative"
 short_desc="Text and document editor from Dux Labs"
 maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
 license="MIT"
@@ -20,8 +20,8 @@ homepage="https://duxlabs.dev"
 changelog="https://github.com/duxlabs-dev/dux-edit/releases/tag/v${version}"
 # The release tarball (unlike the GitHub archive) ships the dux-qml-common
 # submodule and the vendored Go modules.
-distfiles="https://github.com/duxlabs-dev/dux-edit/releases/download/v${version}/dux-edit-${version}.tar.gz"
-checksum=eb8b9fbec4f62632bfda25a2a7da1e8b4980db635585c8180c74c3d3d938a3d2
+distfiles="https://github.com/duxlabs-dev/dux-edit/releases/download/v${version}/dedit-${version}.tar.gz"
+checksum=bd94ae2eec27e1790fe6bee93d9311e6bccfec9b5c950656969fd5f479ded34b
 repository=d77
 
 pre_build() {
@@ -36,7 +36,8 @@ pre_build() {
 }
 
 post_install() {
-	ln -sf dux-edit "${DESTDIR}/usr/bin/dedit"
+	# The binary was called dux-edit before 2.2
+	ln -sf dedit "${DESTDIR}/usr/bin/dux-edit"
 
 	vinstall "${wrksrc}/assets/dev.duxlabs.edit.desktop" 644 usr/share/applications
 	vinstall "${wrksrc}/assets/dev.duxlabs.edit.svg" 644 usr/share/icons/hicolor/scalable/apps
@@ -44,8 +45,8 @@ post_install() {
 	vinstall "${wrksrc}/assets/dev.duxlabs.edit.policy" 644 usr/share/polkit-1/actions
 
 	for sh in bash fish zsh; do
-		vtargetrun "${DESTDIR}/usr/bin/dux-edit" completion "$sh" > "dux-edit.$sh"
-		vcompletion "dux-edit.$sh" "$sh" dux-edit
+		vtargetrun "${DESTDIR}/usr/bin/dedit" completion "$sh" > "dedit.$sh"
+		vcompletion "dedit.$sh" "$sh" dedit
 	done
 
 	vdoc "${wrksrc}/README.md"

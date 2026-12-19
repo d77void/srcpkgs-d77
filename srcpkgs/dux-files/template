@@ -3,42 +3,52 @@ pkgname=dux-files
 version=2.2.1
 revision=1
 archs="x86_64 x86_64-musl"
-build_style=gnu-makefile
+build_style=go
 build_helper="qemu"
-make_build_args="VERSION=${version}"
-make_build_target=build
-make_install_args="PREFIX=/usr"
-hostmakedepends="go pkg-config tar"
-depends="quickshell font-inter ttf-material-icons"
-short_desc="File manager from Dux Labs, built with Quickshell & Go"
+build_wrksrc="core"
+go_import_path="github.com/duxlabs-dev/dux-files/core"
+go_package="${go_import_path}/cmd/dfiles"
+go_build_tags="withshell"
+go_ldflags="-X main.Version=${version}"
+# The binary loads libdux-qt-runtime.so.0 at runtime, so it is not picked up
+# as a shlib dependency: keep it listed here.
+depends="dux-qt-runtime qt6-declarative font-inter ttf-material-icons"
+short_desc="File manager from Dux Labs, built with QML & Go"
 maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
 license="MIT"
 homepage="https://duxlabs.dev"
 changelog="https://github.com/duxlabs-dev/dux-files/releases/tag/v${version}"
-# dux-qml-common is a git submodule; GitHub tarballs don't include submodule
-# content, so fetch it separately at the commit pinned by the v${version} tag
-# (see: git ls-tree v${version} dux-qml-common) and unpack it into place.
-# The QML UI is embedded in the dfiles binary at build time (core/Makefile
-# copies quickshell/ with tar -h, dereferencing the DCommon symlink), so
-# only the binary and the desktop integration files get installed.
-_duxcommon_commit=e34fbea8972dfa64049ffc4cfd009d94cde0ee9e
-distfiles="https://github.com/duxlabs-dev/dux-files/archive/refs/tags/v${version}.tar.gz
- https://github.com/duxlabs-dev/dux-qml-common/archive/${_duxcommon_commit}.tar.gz>dux-qml-common-${_duxcommon_commit}.tar.gz"
-checksum="649295d48ddd620055ed28b967a6cad008ad77a943c824c8b43cdd56d7930078
- 03d26ff696bf6aba7f9e30531d31ec2d9e9a7e8b0a4bd12721817906cde6766b"
-skip_extraction="dux-qml-common-${_duxcommon_commit}.tar.gz"
+# The release tarball (unlike the GitHub archive) ships the dux-qml-common
+# submodule and the vendored Go modules.
+distfiles="https://github.com/duxlabs-dev/dux-files/releases/download/v${version}/dfiles-${version}.tar.gz"
+checksum=f57113cb4b66f1acc6dd985a0887ca128c33f62a01f5f48c9d67bbf559475cd5
 repository=d77
 
-post_extract() {
-	vsrcextract -C dux-qml-common "dux-qml-common-${_duxcommon_commit}.tar.gz"
+pre_build() {
+	# Embed the QML UI in the binary. Mirrors 'make sync-shell' (core/Makefile):
+	# cp -L dereferences the DCommon symlink into dux-qml-common, as go:embed
+	# rejects symlinks.
+	rm -rf internal/shellembed/dist
+	cp -aL "${wrksrc}/quickshell" internal/shellembed/dist
+	rm -rf internal/shellembed/dist/scripts internal/shellembed/dist/tests
+	rm -f internal/shellembed/dist/.qmlls.ini \
+		internal/shellembed/dist/translations/extract_translations.py
 }
 
 post_install() {
-	vdoc README.md
-	vlicense LICENSE
+	vinstall "${wrksrc}/assets/dev.duxlabs.files.desktop" 644 usr/share/applications
+	vinstall "${wrksrc}/assets/dev.duxlabs.files.svg" 644 usr/share/icons/hicolor/scalable/apps
+	vinstall "${wrksrc}/assets/dev.duxlabs.files.metainfo.xml" 644 usr/share/metainfo
+	vinstall "${wrksrc}/assets/dev.duxlabs.files.policy" 644 usr/share/polkit-1/actions
+	vinstall "${wrksrc}/assets/dbus/dev.duxlabs.files.FileManager1.service" 644 usr/share/dbus-1/services
+	vinstall "${wrksrc}/assets/dbus/org.freedesktop.impl.portal.desktop.dfiles.service" 644 usr/share/dbus-1/services
+	vinstall "${wrksrc}/assets/portal/dfiles.portal" 644 usr/share/xdg-desktop-portal/portals
 
 	for sh in bash fish zsh; do
-	vtargetrun core/bin/dfiles completion "$sh" > "dfiles.$sh"
-	vcompletion "dfiles.$sh" "$sh" dfiles
+		vtargetrun "${DESTDIR}/usr/bin/dfiles" completion "$sh" > "dfiles.$sh"
+		vcompletion "dfiles.$sh" "$sh" dfiles
 	done
+
+	vdoc "${wrksrc}/README.md"
+	vlicense "${wrksrc}/LICENSE"
 }

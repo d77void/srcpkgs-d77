@@ -1,5 +1,5 @@
-# Template file for 'dux-qt-base'
-pkgname=dux-qt-base
+# Template file for 'dux-qt-runtime'
+pkgname=dux-qt-runtime
 version=0.4.88
 revision=1
 archs="x86_64 x86_64-musl"
@@ -16,12 +16,15 @@ makedepends="qt6-base-private-devel qt6-declarative-private-devel
  wayland-protocols libxcb-devel libxkbcommon-devel pipewire-devel pam-devel
  polkit-devel glib-devel libdrm-devel MesaLib-devel Vulkan-Headers"
 depends="qt6-wayland"
+# Renamed upstream from dux-qt-base
+replaces="dux-qt-base>=0"
+provides="dux-qt-base-${version}_${revision}"
 short_desc="Quickshell QML runtime as a shared library, used by Dux Labs apps"
 maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
 license="LGPL-3.0-only"
-homepage="https://github.com/duxlabs-dev/dux-qt-base"
-changelog="https://github.com/duxlabs-dev/dux-qt-base/releases/tag/v${version}"
-distfiles="https://github.com/duxlabs-dev/dux-qt-base/archive/refs/tags/v${version}.tar.gz"
+homepage="https://github.com/duxlabs-dev/dux-qt-runtime"
+changelog="https://github.com/duxlabs-dev/dux-qt-runtime/releases/tag/v${version}"
+distfiles="https://github.com/duxlabs-dev/dux-qt-runtime/archive/refs/tags/v${version}.tar.gz"
 checksum=65a05a371967cd6b34310858dc7eed0b7ddb6b050cbdedf91229d499e6c4b2fc
 repository=d77
 # Links against Qt private APIs (like quickshell): revbump on every qt6 update.
@@ -31,8 +34,10 @@ post_install() {
 	vlicense LICENSE-GPL
 }
 
-dux-qt-base-devel_package() {
+dux-qt-runtime-devel_package() {
 	depends="${sourcepkg}>=${version}_${revision} pkg-config"
+	replaces="dux-qt-base-devel>=0"
+	provides="dux-qt-base-devel-${version}_${revision}"
 	short_desc+=" - development files"
 	pkg_install() {
 		vmove usr/include

@@ -3,57 +3,51 @@ pkgname=dux-calendar
 version=2.2.1
 revision=1
 archs="x86_64 x86_64-musl"
-build_style=gnu-makefile
+build_style=go
 build_helper="qemu"
-make_build_args="VERSION=${version}"
-make_build_target=build
-hostmakedepends="go pkg-config automake tar"
-makedepends="qt6-base-devel qt6-declarative-devel qt6-svg-devel qt6-wayland-devel qt6-tools-devel"
-depends="font-inter ttf-material-icons"
+build_wrksrc="core"
+go_import_path="github.com/duxlabs-dev/dux-calendar/core"
+go_package="${go_import_path}/cmd/dcal"
+go_build_tags="withshell"
+go_ldflags="-X main.Version=${version}"
+# The binary loads libdux-qt-runtime.so.0 at runtime, so it is not picked up
+# as a shlib dependency: keep it listed here.
+depends="dux-qt-runtime qt6-declarative font-inter ttf-material-icons"
 short_desc="Standalone calendar app that brings all your calendars together"
 maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
 license="MIT"
 homepage="https://duxlabs.dev"
 changelog="https://github.com/duxlabs-dev/dux-calendar/releases/tag/v${version}"
-# dux-qml-common is a git submodule; GitHub tarballs don't include submodule
-# content, so fetch it separately at the commit pinned by the v${version} tag
-# (see: git ls-tree v${version} dux-qml-common) and unpack it into place.
-_duxcommon_commit=e34fbea8972dfa64049ffc4cfd009d94cde0ee9e
-distfiles="https://github.com/duxlabs-dev/dux-calendar/archive/refs/tags/v${version}.tar.gz
- https://github.com/duxlabs-dev/dux-qml-common/archive/${_duxcommon_commit}.tar.gz>dux-qml-common-${_duxcommon_commit}.tar.gz"
-checksum="f0d9fda1ff003cd8f01d041a1a46263f6bf73f5b43fe32afd379fb0d82056e41
- 03d26ff696bf6aba7f9e30531d31ec2d9e9a7e8b0a4bd12721817906cde6766b"
-skip_extraction="dux-qml-common-${_duxcommon_commit}.tar.gz"
+# The release tarball (unlike the GitHub archive) ships the dux-qml-common
+# submodule and the vendored Go modules.
+distfiles="https://github.com/duxlabs-dev/dux-calendar/releases/download/v${version}/dankcalendar-${version}.tar.gz"
+checksum=04de1133ae206ee1ea1c12b07361160dc3e4b464414d063b759aecccd04b462e
 # Renamed upstream from dankcalendar (the binary keeps its name)
 replaces="dankcalendar>=0"
 provides="dankcalendar-${version}_${revision}"
 repository=d77
 
-post_extract() {
-	vsrcextract -C dux-qml-common "dux-qml-common-${_duxcommon_commit}.tar.gz"
-}
-
-do_install() {
-	vbin core/bin/dcal
-
-	vmkdir usr/share/quickshell/dankcal
-	vcopy "quickshell/*" usr/share/quickshell/dankcal
-	# quickshell/DCommon is a symlink into the dux-qml-common submodule,
-	# which would dangle once installed; ship the real directory instead
-	rm "${DESTDIR}/usr/share/quickshell/dankcal/DCommon"
-	vcopy dux-qml-common/DCommon usr/share/quickshell/dankcal
-
-	vdoc README.md
-
-	vinstall assets/dev.duxlabs.calendar.desktop 644 usr/share/applications
-	vinstall assets/dev.duxlabs.calendar.svg 644 usr/share/icons/hicolor/scalable/apps/
-	vinstall assets/dev.duxlabs.calendar.metainfo.xml 644 usr/share/metainfo
-	vlicense LICENSE
+pre_build() {
+	# Embed the QML UI in the binary. Mirrors 'make sync-shell' (core/Makefile):
+	# cp -L dereferences the DCommon symlink into dux-qml-common, as go:embed
+	# rejects symlinks.
+	rm -rf internal/shellembed/dist
+	cp -aL "${wrksrc}/quickshell" internal/shellembed/dist
+	rm -rf internal/shellembed/dist/scripts internal/shellembed/dist/tests
+	rm -f internal/shellembed/dist/.qmlls.ini \
+		internal/shellembed/dist/translations/extract_translations.py
 }
 
 post_install() {
+	vinstall "${wrksrc}/assets/dev.duxlabs.calendar.desktop" 644 usr/share/applications
+	vinstall "${wrksrc}/assets/dev.duxlabs.calendar.svg" 644 usr/share/icons/hicolor/scalable/apps
+	vinstall "${wrksrc}/assets/dev.duxlabs.calendar.metainfo.xml" 644 usr/share/metainfo
+
 	for sh in bash fish zsh; do
-	vtargetrun core/bin/dcal completion "$sh" > "dcal.$sh"
-	vcompletion "dcal.$sh" "$sh" dcal
+		vtargetrun "${DESTDIR}/usr/bin/dcal" completion "$sh" > "dcal.$sh"
+		vcompletion "dcal.$sh" "$sh" dcal
 	done
+
+	vdoc "${wrksrc}/README.md"
+	vlicense "${wrksrc}/LICENSE"
 }
