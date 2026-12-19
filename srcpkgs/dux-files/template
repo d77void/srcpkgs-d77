@@ -1,6 +1,6 @@
 # Template file for 'dux-files'
 pkgname=dux-files
-version=2.1.2
+version=2.2.1
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=gnu-makefile
@@ -21,11 +21,11 @@ changelog="https://github.com/duxlabs-dev/dux-files/releases/tag/v${version}"
 # The QML UI is embedded in the dfiles binary at build time (core/Makefile
 # copies quickshell/ with tar -h, dereferencing the DCommon symlink), so
 # only the binary and the desktop integration files get installed.
-_duxcommon_commit=2eb518fa47397d9b06d5ab1fd49bf045e16018e0
+_duxcommon_commit=e34fbea8972dfa64049ffc4cfd009d94cde0ee9e
 distfiles="https://github.com/duxlabs-dev/dux-files/archive/refs/tags/v${version}.tar.gz
  https://github.com/duxlabs-dev/dux-qml-common/archive/${_duxcommon_commit}.tar.gz>dux-qml-common-${_duxcommon_commit}.tar.gz"
-checksum="f2b1fc9da8ae7269999cce91843d0345edcb5f6cc4b2a05bdf40bf2a862add51
- 124121c4817d8a6ec3e1990f9f9c71fa592f52355db71cdadbb3d4e2b63f215d"
+checksum="649295d48ddd620055ed28b967a6cad008ad77a943c824c8b43cdd56d7930078
+ 03d26ff696bf6aba7f9e30531d31ec2d9e9a7e8b0a4bd12721817906cde6766b"
 skip_extraction="dux-qml-common-${_duxcommon_commit}.tar.gz"
 repository=d77
 

@@ -1,6 +1,6 @@
 # Template file for 'dms'
 pkgname=dms
-version=2.1.2
+version=2.2.1
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=gnu-makefile
@@ -20,11 +20,11 @@ changelog="https://github.com/duxlabs-dev/dux-shell/releases/tag/v${version}"
 # content, so fetch it separately at the commit pinned by the v${version}
 # tag (see: git ls-tree v${version} dux-qml-common) and unpack it into
 # place. Same submodule/approach as srcpkgs/dux-calendar.
-_duxcommon_commit=0877466a25b8e191a865bf75d0e500de6351ae04
+_duxcommon_commit=e34fbea8972dfa64049ffc4cfd009d94cde0ee9e
 distfiles="https://github.com/duxlabs-dev/dux-shell/archive/refs/tags/v${version}.tar.gz
  https://github.com/duxlabs-dev/dux-qml-common/archive/${_duxcommon_commit}.tar.gz>dux-qml-common-${_duxcommon_commit}.tar.gz"
-checksum="4990fcd6c359b63b8ce32d97c8b09e3dddb0f71096abec6f1a535445b0039a7f
- fb33a74d647978e40846475205e5b1fec89ab4cdfa6a4c6da662f98e5c5c9f7b"
+checksum="8b304a45d8c04142ad7842abb26c1ad46247079d688d34bfe7b6aec598e25c32
+ 03d26ff696bf6aba7f9e30531d31ec2d9e9a7e8b0a4bd12721817906cde6766b"
 skip_extraction="dux-qml-common-${_duxcommon_commit}.tar.gz"
 repository=d77
 
