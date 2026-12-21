@@ -1,6 +1,6 @@
 # Template file for 'dux-icons'
 pkgname=dux-icons
-version=2.2.0
+version=2.2.1
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=go
@@ -15,7 +15,7 @@ license="MIT, Apache-2.0"
 homepage="https://duxlabs.dev"
 changelog="https://github.com/duxlabs-dev/dux-icons/releases/tag/v${version}"
 distfiles="https://github.com/duxlabs-dev/dux-icons/archive/refs/tags/v${version}.tar.gz"
-checksum=fb77accfd3d07822f0d35f239a29862c79f4ec355995080169ffde9d2771648e
+checksum=23db5123a5fcce9f31179091e7987a97799ce81918d252ca0279da6c23a98712
 repository=d77
 
 post_install() {
