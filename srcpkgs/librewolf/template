@@ -19,11 +19,11 @@
 # same Firefox version.
 #
 pkgname=librewolf
-version=162.0
+version=162.0.1
 revision=1
 _lwrel=1
-# browser/locales/l10n-changesets.json at FIREFOX_162_0_RELEASE
-_l10nrev=4e2b4346c9a73901a291c3ed1b9b85172e7d0f17
+# browser/locales/l10n-changesets.json at FIREFOX_162_0_1_RELEASE
+_l10nrev=516c7d88b23603c627933ff817d02b716846ff0c
 _llvmver=23
 build_helper="rust"
 hostmakedepends="unzip zip pkg-config perl python3
@@ -46,9 +46,9 @@ distfiles="${MOZILLA_SITE}/firefox/releases/${version}/source/firefox-${version}
  https://codeberg.org/librewolf/source/archive/${version}-${_lwrel}.tar.gz>librewolf-source-${version}-${_lwrel}.tar.gz
  https://github.com/mozilla-l10n/firefox-l10n/archive/${_l10nrev}.tar.gz>firefox-l10n-${_l10nrev}.tar.gz"
 # the two git archives are generated on the fly: checksum their contents
-checksum="a153aa09209517df35a7adf2c74a2b91d10f0a7f39603387e6cd926c3074d635
- @6330574b90b25cf0e80ca539b6e3602beeae3eac1347e0de17f80a0262fd7bd8
- @1a8fc1f2228a11c053fb9de97181000b7e4b52a01bd4be2e4b9b75282b5926d2"
+checksum="7fd0dd43adb05edd1bb2b323d5779739fda959b65031ce55d5ddb388a108c76f
+ @0966ae0f4e43de1a5806c01a67bd007c20c934efc59bf692a422c9ff0be4774e
+ @4cb702cf6ff8aea1985baec0a94dc82c9d36db69adc469aa052115aed7e7d8ee"
 skip_extraction="librewolf-source-${version}-${_lwrel}.tar.gz
  firefox-l10n-${_l10nrev}.tar.gz"
 replaces="librewolf-bin>=0"
