@@ -1,6 +1,6 @@
 # Template file for 'whiplash'
 pkgname=whiplash
-version=0.5.1
+version=0.5.2
 revision=1
 build_style=gnu-makefile
 # Only GHC boot packages are used and the Makefile runs
@@ -18,7 +18,7 @@ maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
 license="MIT"
 homepage="https://github.com/dani-77/whiplash"
 distfiles="https://github.com/dani-77/whiplash/archive/refs/tags/v${version}.tar.gz"
-checksum=a927cde26a7f8c71177a5d864f41e6efe0804ea3c50800c18ca37d64a9c6bf2e
+checksum=7716277597a8f5089729b669f409693c24acdebc2d6f7f6cb33a08f6be795a96
 nopie_files="/usr/bin/whiplash"
 nocross=yes
 repository=d77
