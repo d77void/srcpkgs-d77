@@ -1,6 +1,6 @@
 # Template file for 'kantele'
 pkgname=kantele
-version=0.6.6
+version=0.6.7
 revision=1
 build_style=gnu-makefile
 make_install_args="PREFIX=/usr"
@@ -15,7 +15,7 @@ license="MIT"
 homepage="https://github.com/dani-77/kantele"
 changelog="https://github.com/dani-77/kantele/releases/tag/v${version}"
 distfiles="https://github.com/dani-77/kantele/archive/refs/tags/v${version}.tar.gz"
-checksum=ec0dbf9b2178e63584dce72e20f39be838d65106c610c3f3b1ae36411dabcaf3
+checksum=6fd235634b10c34a7705ec0dd3295f84dee26d574d071baaba91dabace54c3d3
 repository=d77
 
 do_check() {
