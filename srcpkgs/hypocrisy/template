@@ -1,0 +1,25 @@
+# Template file for 'hypocrisy'
+pkgname=hypocrisy
+version=0.1.1
+revision=1
+build_style=cmake
+hostmakedepends="pkg-config qt6-base qt6-declarative-devel"
+makedepends="qt6-base-devel qt6-declarative-devel libxcb-devel"
+# Optional extras, not pulled in: cmus, ffmpeg (ffprobe) and tmux for the music.
+# Network status uses NetworkManager and the network button opens nmtui; it is
+# not pulled in here so it doesn't replace whatever network setup is in use.
+depends="qt6-svg qt6-imageformats font-JetBrainsMono pulseaudio-utils upower
+ brightnessctl matugen amorphis"
+short_desc="Desktop shell for Xorg in pure Qt 6"
+maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
+license="MIT"
+homepage="https://github.com/dani-77/hypocrisy"
+changelog="https://github.com/dani-77/hypocrisy/releases"
+distfiles="https://github.com/dani-77/hypocrisy/archive/refs/tags/${version}.tar.gz"
+checksum=f54dc8a60dae4b9f145db99553ec362bd8620356879b318539e716656448ef9d
+repository=d77
+
+post_install() {
+	vlicense LICENSE
+	vdoc README.md
+}
