@@ -1,6 +1,6 @@
 # Template file for 'qsd77'
 pkgname=qsd77
-version=1.4.0
+version=1.5.0
 revision=1
 hostmakedepends="go"
 short_desc="Cli bridge for Utumno"
@@ -9,7 +9,7 @@ license="MIT"
 homepage="https://github.com/dani-77/qsd77"
 changelog="https://github.com/dani-77/qsd77/releases/tag/${version}"
 distfiles="https://github.com/dani-77/qsd77/archive/refs/tags/${version}.tar.gz"
-checksum=27ec3c221e30b8f426978b047a8b694c0476901ba564a979890b91e5daada0c8
+checksum=94e0bbf3e1841085b99a7f4a4f4c6071ff10d1d5643e82f433d3893e6420e153
 nopie=yes
 repository=d77
 
