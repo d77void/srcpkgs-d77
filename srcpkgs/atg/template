@@ -1,9 +1,9 @@
 # Template file for 'atg'
 pkgname=atg
-version=0.1.7
+version=0.1.8
 revision=1
 build_style=gnu-makefile
-makedepends="libX11-devel"
+makedepends="libX11-devel libXfixes-devel libXi-devel"
 # quickshell is required at runtime but intentionally NOT listed in depends=:
 # pinning it here holds back system upgrades whenever atg is installed.
 # Install quickshell yourself alongside this package.
@@ -18,7 +18,7 @@ license="MIT"
 homepage="https://github.com/d77void/ATG"
 changelog="https://github.com/d77void/ATG/releases"
 distfiles="https://github.com/d77void/ATG/archive/refs/tags/${version}.tar.gz"
-checksum=40f4f5ae3ea7117df94c66358850d35d042147df60a2c51e1589d3ac226159d5
+checksum=a46e8b9c650700a29bfbe23a7d7e81cea6f8e82e4efff846a45910de34aaa649
 repository=d77
 
 post_install() {
