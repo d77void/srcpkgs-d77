@@ -1,6 +1,6 @@
 # Template file for 'utumno'
 pkgname=utumno
-version=0.5.4
+version=0.5.5
 revision=1
 build_style=gnu-makefile
 hostmakedepends="make rsync"
@@ -19,7 +19,7 @@ license="MIT"
 homepage="https://github.com/dani-77/utumno"
 changelog="https://github.com/dani-77/utumno/releases"
 distfiles="https://github.com/dani-77/utumno/archive/refs/tags/${version}.tar.gz"
-checksum=88fd015ba788d3e6cf7558ed922012d6904ec64d86b2effd0088aacaa4e218ff
+checksum=26c195cf4cb4f4c873207168bce28f37dd5cbd026b6b98f5e0983ed7379c9065
 repository=d77
 
 post_install() {

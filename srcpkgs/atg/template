@@ -1,6 +1,6 @@
 # Template file for 'atg'
 pkgname=atg
-version=0.1.6
+version=0.1.7
 revision=1
 build_style=gnu-makefile
 makedepends="libX11-devel"
@@ -18,7 +18,7 @@ license="MIT"
 homepage="https://github.com/d77void/ATG"
 changelog="https://github.com/d77void/ATG/releases"
 distfiles="https://github.com/d77void/ATG/archive/refs/tags/${version}.tar.gz"
-checksum=a51a2fccc5e189b8770a7c9f2895f54fdd8a3f1f9a3dc41f7e016b31de97e9d4
+checksum=40f4f5ae3ea7117df94c66358850d35d042147df60a2c51e1589d3ac226159d5
 repository=d77
 
 post_install() {
