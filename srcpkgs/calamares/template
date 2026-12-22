@@ -1,7 +1,7 @@
 # Template file for 'calamares'
 pkgname=calamares
 version=3.4.3
-revision=1
+revision=2
 archs="x86_64 x86_64-musl"
 build_style=cmake
 configure_args="
