@@ -1,6 +1,6 @@
 # Template file for 'hypocrisy'
 pkgname=hypocrisy
-version=0.2.0
+version=0.2.1
 revision=1
 build_style=cmake
 hostmakedepends="pkg-config qt6-base qt6-declarative-devel wayland-devel"
@@ -17,7 +17,7 @@ license="MIT"
 homepage="https://github.com/dani-77/hypocrisy"
 changelog="https://github.com/dani-77/hypocrisy/releases"
 distfiles="https://github.com/dani-77/hypocrisy/archive/refs/tags/${version}.tar.gz"
-checksum=c4073793c3774f984129eb764f130c069734c201942a227ed77c21d854341ee4
+checksum=93d5efa2c91323f7417f94b3ef32816b8637540232e1953aa139d130beacf841
 repository=d77
 
 post_install() {
