@@ -1,6 +1,6 @@
 # Template file for 'amorphis'
 pkgname=amorphis
-version=0.3.0
+version=0.4.0
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config"
@@ -12,7 +12,7 @@ license="MIT"
 homepage="https://github.com/dani-77/amorphis"
 repository=d77
 distfiles="https://github.com/dani-77/amorphis/archive/refs/tags/v${version}.tar.gz"
-checksum=2b795ea4a1ef23b81f911cfe7a318a7e0ef64f05aedd0e024cd45f13e75b4010
+checksum=265dec4b0b12ffefe3e78926b6341b7229a6f5e1063fb74bca5523d6d39d4b96
 
 post_install() {
 	vlicense LICENSE
