@@ -2,6 +2,10 @@
 pkgname=distrobox
 version=2.0.0
 revision=1
+build_style=go
+go_import_path="github.com/89luca89/distrobox"
+go_package="${go_import_path}/cmd/distrobox"
+go_ldflags="-X ${go_import_path}/pkg/version.Version=${version}"
 depends="podman"
 short_desc="Use any Linux distribution inside your terminal"
 maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
@@ -12,6 +16,31 @@ distfiles="https://github.com/89luca89/distrobox/archive/refs/tags/${version}.ta
 checksum=8961851ab75f760dd64486f474d192758922ba6087bc3abf57b6cc7e356fd75a
 repository=d77
 
-do_install() {
-	./install --prefix "${DESTDIR}/usr"
+# 2.x is a Go rewrite. Don't use upstream's ./install: it ignores this
+# source tree and downloads a release (1.8.2.6 by default). This mirrors the
+# "install" target of the Makefile instead.
+post_install() {
+	local sub size
+
+	# v1 command names; the binary dispatches on argv[0]
+	for sub in assemble create enter ephemeral generate-entry ls list rm \
+		stop upgrade; do
+		ln -sf distrobox ${DESTDIR}/usr/bin/distrobox-${sub}
+	done
+	# Helpers mounted into the containers, at the same paths v1 used
+	for sub in init export host-exec; do
+		vbin internal/inside-distrobox/assets/distrobox-${sub}
+	done
+	vman man/man1/distrobox.1
+	for sub in man/man1/distrobox-*.1; do
+		vman ${sub}
+	done
+	vcompletion completions/bash/distrobox bash
+	vcompletion completions/zsh/_distrobox zsh
+	vinstall icons/terminal-distrobox-icon.svg 644 \
+		usr/share/icons/hicolor/scalable/apps
+	for size in 16 22 24 32 36 48 64 72 96 128 256; do
+		vinstall icons/hicolor/${size}x${size}/apps/terminal-distrobox-icon.png \
+			644 usr/share/icons/hicolor/${size}x${size}/apps
+	done
 }

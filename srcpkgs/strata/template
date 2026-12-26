@@ -4,13 +4,14 @@ version=1.5.1
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config glib-devel"
-makedepends="gtk4-devel gtksourceview5-devel poppler-glib-devel gstreamer1-devel
- gst-plugins-base1-devel fontconfig-devel libzstd-devel cairo-devel
- gdk-pixbuf-devel"
-# Runtime helpers, as listed in upstream's packaging/aur/PKGBUILD.in:
+makedepends="libglib-devel cairo-devel gdk-pixbuf-devel fontconfig-devel
+ libxkbcommon-devel libzstd-devel wayland-devel"
+# Runtime dependencies, from RUNE_DEPENDS in upstream's scripts/update_aur.py
+# (1.5.0 replaced GTK4/GStreamer with Rune, 1.5.1 dropped poppler):
 # bubblewrap sandboxes the preview parsers, gvfs backs network locations,
-# librsvg's pixbuf loader renders SVG previews.
-depends="bubblewrap gvfs gst-plugins-base1 gst-plugins-good1 librsvg xdg-utils"
+# ffmpeg decodes audio and video previews, librsvg's pixbuf loader renders
+# SVG previews.
+depends="bubblewrap ffmpeg6 fontconfig gvfs librsvg wayland xdg-utils"
 short_desc="Fast, keyboard-first file manager for Linux"
 maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
 license="MIT"
