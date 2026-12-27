@@ -1,6 +1,6 @@
 # Template file for 'pwm'
 pkgname=pwm
-version=0.6.12
+version=0.6.13
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=cargo
@@ -13,7 +13,7 @@ license="MIT"
 homepage="https://github.com/dani-77/pwm"
 changelog="https://github.com/dani-77/${pkgname}/archive/refs/tags/${version}"
 distfiles="https://github.com/dani-77/${pkgname}/archive/refs/tags/${version}.tar.gz"
-checksum=4e0ddd05435427958fea7241a17816714109420ede9c92103e410ac073f287aa
+checksum=9bbd1ae365f6b262e0c13587e200d13fc405e6e35a5a67449b87319e79fc0606
 repository=d77
 
 do_build() {
