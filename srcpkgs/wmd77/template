@@ -1,6 +1,6 @@
 # Template file for 'wmd77'
 pkgname=wmd77
-version=0.5.4
+version=0.5.5
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=cargo
@@ -13,7 +13,7 @@ license="MIT"
 homepage="https://github.com/dani-77/wmd77"
 changelog="https://github.com/dani-77/${pkgname}/archive/refs/tags/${version}"
 distfiles="https://github.com/dani-77/${pkgname}/archive/refs/tags/${version}.tar.gz"
-checksum=992ccad41e702042ee93c08097be69a0ab092f9756550a7107c294d9b2d615d1
+checksum=f4cfe499ec562c5498077cf8d26864253b62732c68b600e156463172e8361367
 repository=d77
 
 do_build() {
