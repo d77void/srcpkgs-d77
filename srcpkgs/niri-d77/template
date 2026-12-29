@@ -41,6 +41,9 @@ post_install() {
 
 	vinstall resources/niri.desktop 644 usr/share/wayland-sessions
 	vinstall resources/niri-portals.conf 644 usr/share/xdg-desktop-portal
+	vinstall resources/rs.bxt.niri.desktop 644 usr/share/applications
+	vinstall resources/niri.png 644 usr/share/icons/hicolor/256x256/apps
+	vinstall resources/niri.svg 644 usr/share/icons/hicolor/scalable/apps
 
 	for sh in bash fish zsh; do
 		vtargetrun "${DESTDIR}/usr/bin/niri" completions "${sh}" > "niri.${sh}"
