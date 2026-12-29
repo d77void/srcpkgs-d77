@@ -1,0 +1,61 @@
+# Template file for 'dux-music'
+pkgname=dux-music
+version=0.1.0
+revision=1
+archs="x86_64 x86_64-musl"
+build_style=go
+build_helper="qemu"
+build_wrksrc="core"
+go_import_path="github.com/Conava/dux-music/core"
+go_package="${go_import_path}/cmd/dmusic"
+go_build_tags="withshell"
+go_ldflags="-X main.Version=${version}"
+# The binary loads libdux-qt-runtime.so.0 at runtime, so it is not picked up
+# as a shlib dependency: keep it listed here. The UI fonts are embedded.
+# mpv is the player (the built-in fallback lacks formats, crossfade and the
+# equalizer); qt6-imageformats reads the WebP covers.
+depends="dux-qt-runtime>=0.4.89 qt6-declarative qt6-imageformats mpv
+ hicolor-icon-theme"
+short_desc="Music player for local files, Subsonic, Jellyfin and YouTube Music"
+maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
+# MIT itself; the rest covers the Go modules, TagLib and the embedded fonts
+license="MIT, Apache-2.0, BSD-3-Clause, LGPL-2.1-only, OFL-1.1, Unlicense"
+homepage="https://github.com/Conava/dux-music"
+changelog="https://github.com/Conava/dux-music/releases/tag/v${version}"
+# The release tarball (unlike the GitHub archive) ships the dux-qml-common
+# submodule and the vendored Go modules.
+distfiles="https://github.com/Conava/dux-music/releases/download/v${version}/dux-music-${version}.tar.gz"
+checksum=cde6b6dbe12faea52959c1d1baaadff53748b0c1c0528954b96897f24bbd17c1
+repository=d77
+# The Go tests take about ten minutes
+make_check=extended
+
+pre_build() {
+	# Embed the QML UI in the binary. Mirrors 'make sync-shell' (core/Makefile):
+	# cp -L dereferences the DCommon symlink into dux-qml-common, as go:embed
+	# rejects symlinks.
+	rm -rf internal/shellembed/dist
+	rm -f "${wrksrc}/quickshell/.qmlls.ini"
+	cp -aL "${wrksrc}/quickshell" internal/shellembed/dist
+	rm -rf internal/shellembed/dist/scripts internal/shellembed/dist/tests
+}
+
+post_build() {
+	QTRUNTIME=0 "${wrksrc}/scripts/third-party-licenses.sh" > THIRD_PARTY_LICENSES
+}
+
+post_install() {
+	vinstall "${wrksrc}/assets/io.github.conava.DuxMusic.desktop" 644 usr/share/applications
+	vinstall "${wrksrc}/assets/dev.duxlabs.music.svg" 644 usr/share/icons/hicolor/scalable/apps
+	vinstall "${wrksrc}/assets/io.github.conava.DuxMusic.metainfo.xml" 644 usr/share/metainfo
+
+	for sh in bash fish zsh; do
+		vtargetrun "${DESTDIR}/usr/bin/dmusic" completion "$sh" > "dmusic.$sh"
+		vcompletion "dmusic.$sh" "$sh" dmusic
+	done
+
+	vdoc "${wrksrc}/README.md"
+	vdoc "${wrksrc}/docs/FEATURES.md"
+	vlicense "${wrksrc}/LICENSE"
+	vlicense THIRD_PARTY_LICENSES
+}
