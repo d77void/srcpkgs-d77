@@ -6,7 +6,7 @@ archs="x86_64 x86_64-musl"
 build_style=go
 build_helper="qemu"
 build_wrksrc="core"
-go_import_path="github.com/Conava/dux-music/core"
+go_import_path="github.com/duxlabs-dev/dux-music/core"
 go_package="${go_import_path}/cmd/dmusic"
 go_build_tags="withshell"
 go_ldflags="-X main.Version=${version}"
@@ -20,11 +20,11 @@ short_desc="Music player for local files, Subsonic, Jellyfin and YouTube Music"
 maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
 # MIT itself; the rest covers the Go modules, TagLib and the embedded fonts
 license="MIT, Apache-2.0, BSD-3-Clause, LGPL-2.1-only, OFL-1.1, Unlicense"
-homepage="https://github.com/Conava/dux-music"
-changelog="https://github.com/Conava/dux-music/releases/tag/v${version}"
+homepage="https://github.com/duxlabs-dev/dux-music"
+changelog="https://github.com/duxlabs-dev/dux-music/releases/tag/v${version}"
 # The release tarball (unlike the GitHub archive) ships the dux-qml-common
 # submodule and the vendored Go modules.
-distfiles="https://github.com/Conava/dux-music/releases/download/v${version}/dux-music-${version}.tar.gz"
+distfiles="https://github.com/duxlabs-dev/dux-music/releases/download/v${version}/dux-music-${version}.tar.gz"
 checksum=9d9e8abb9f81d1538923e6a11d9766a11344b2af9bbf34bf12c4c38b0708ffc0
 repository=d77
 # The Go tests take about ten minutes
@@ -45,9 +45,9 @@ post_build() {
 }
 
 post_install() {
-	vinstall "${wrksrc}/assets/io.github.conava.DuxMusic.desktop" 644 usr/share/applications
+	vinstall "${wrksrc}/assets/dev.duxlabs.music.desktop" 644 usr/share/applications
 	vinstall "${wrksrc}/assets/dev.duxlabs.music.svg" 644 usr/share/icons/hicolor/scalable/apps
-	vinstall "${wrksrc}/assets/io.github.conava.DuxMusic.metainfo.xml" 644 usr/share/metainfo
+	vinstall "${wrksrc}/assets/dev.duxlabs.music.metainfo.xml" 644 usr/share/metainfo
 
 	for sh in bash fish zsh; do
 		vtargetrun "${DESTDIR}/usr/bin/dmusic" completion "$sh" > "dmusic.$sh"
