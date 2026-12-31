@@ -1,6 +1,6 @@
 # Template file for 'somewm'
 pkgname=somewm
-version=2.1.2
+version=2.2.0
 revision=1
 archs="x86_64"
 build_style=meson
@@ -22,7 +22,7 @@ changelog="https://github.com/trip-zip/${pkgname}/releases/tag/v${version}"
 _wlroots_version=0.20.2
 distfiles="https://github.com/trip-zip/${pkgname}/archive/refs/tags/v${version}.tar.gz
  https://gitlab.freedesktop.org/wlroots/wlroots/-/releases/${_wlroots_version}/downloads/wlroots-${_wlroots_version}.tar.gz"
-checksum="e4edb6f4b3c08af87b00c7e30d9b8196ac28a3b4587a41078748a657b0337220
+checksum="8b6d920370dfeaa7167b0a9d9d783514996ea63ca4dfe0b00e2eebb6650b9237
  80c567d2ed4efb2cfa6b077f22c7a710d9c78ba4e185a75e8694001114af0733"
 skip_extraction="wlroots-${_wlroots_version}.tar.gz"
 repository=d77

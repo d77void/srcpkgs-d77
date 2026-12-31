@@ -1,6 +1,6 @@
 # Template file for 'dux-edit'
 pkgname=dux-edit
-version=2.2.1
+version=2.2.2
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=go
@@ -21,7 +21,7 @@ changelog="https://github.com/duxlabs-dev/dux-edit/releases/tag/v${version}"
 # The release tarball (unlike the GitHub archive) ships the dux-qml-common
 # submodule and the vendored Go modules.
 distfiles="https://github.com/duxlabs-dev/dux-edit/releases/download/v${version}/dedit-${version}.tar.gz"
-checksum=bd94ae2eec27e1790fe6bee93d9311e6bccfec9b5c950656969fd5f479ded34b
+checksum=06ce174abc045a24f0cd39539c02e2d4ef15aba530cac6efcdaa4374a75c6225
 repository=d77
 
 pre_build() {

@@ -1,6 +1,6 @@
 # Template file for 'dux-music'
 pkgname=dux-music
-version=0.1.0
+version=0.2.0
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=go
@@ -25,7 +25,7 @@ changelog="https://github.com/Conava/dux-music/releases/tag/v${version}"
 # The release tarball (unlike the GitHub archive) ships the dux-qml-common
 # submodule and the vendored Go modules.
 distfiles="https://github.com/Conava/dux-music/releases/download/v${version}/dux-music-${version}.tar.gz"
-checksum=cde6b6dbe12faea52959c1d1baaadff53748b0c1c0528954b96897f24bbd17c1
+checksum=9d9e8abb9f81d1538923e6a11d9766a11344b2af9bbf34bf12c4c38b0708ffc0
 repository=d77
 # The Go tests take about ten minutes
 make_check=extended
