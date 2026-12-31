@@ -1,6 +1,6 @@
 # Template file for 'dux-files'
 pkgname=dux-files
-version=2.2.1
+version=2.2.2
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=go
@@ -21,7 +21,7 @@ changelog="https://github.com/duxlabs-dev/dux-files/releases/tag/v${version}"
 # The release tarball (unlike the GitHub archive) ships the dux-qml-common
 # submodule and the vendored Go modules.
 distfiles="https://github.com/duxlabs-dev/dux-files/releases/download/v${version}/dfiles-${version}.tar.gz"
-checksum=f57113cb4b66f1acc6dd985a0887ca128c33f62a01f5f48c9d67bbf559475cd5
+checksum=02bbb6e1e5067ad15336798b52a1e14c3a4e58135a7a8c75626e8a11b040b215
 repository=d77
 
 pre_build() {

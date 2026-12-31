@@ -1,6 +1,6 @@
 # Template file for 'dms'
 pkgname=dms
-version=2.2.1
+version=2.2.2
 revision=1
 archs="x86_64 x86_64-musl"
 build_style=go
@@ -25,7 +25,7 @@ changelog="https://github.com/duxlabs-dev/dux-shell/releases/tag/v${version}"
 # The release tarball (unlike the GitHub archive) ships the dux-qml-common
 # submodule.
 distfiles="https://github.com/duxlabs-dev/dux-shell/releases/download/v${version}/dms-source.tar.gz>dms-${version}.tar.gz"
-checksum=fc98b50abea671dac5e345b076381b76fa16e86c12885d4a5932161a31909284
+checksum=7b1436f3b6170b71e182be2a9810514e9c14c3bdd59638035a808a2f7f583d4e
 repository=d77
 
 pre_build() {
