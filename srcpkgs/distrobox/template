@@ -1,7 +1,7 @@
 # Template file for 'distrobox'
 pkgname=distrobox
-version=2.0.0
-revision=2
+version=2.0.1
+revision=1
 build_style=go
 go_import_path="github.com/89luca89/distrobox"
 go_package="${go_import_path}/cmd/distrobox"
@@ -13,7 +13,7 @@ license="GPL-3.0-only"
 homepage="https://distrobox.it/"
 changelog="https://github.com/89luca89/distrobox/releases/tag/${version}"
 distfiles="https://github.com/89luca89/distrobox/archive/refs/tags/${version}.tar.gz"
-checksum=8961851ab75f760dd64486f474d192758922ba6087bc3abf57b6cc7e356fd75a
+checksum=5ada51420b326985bc16f99a1f3c6bd887a03f20ba203d7cb12d9baca3b8dbff
 repository=d77
 
 # 2.x is a Go rewrite. Don't use upstream's ./install: it ignores this
