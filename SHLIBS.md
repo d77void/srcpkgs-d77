@@ -36,12 +36,6 @@ Needed by the rest of the Hyprland ecosystem (`hyprpaper`, `hyprland-guiutils`,
 libhyprtoolkit.so.8 hyprtoolkit-0.8.0_1
 ```
 
-Needed by `mango` (repository `d77`):
-
-```
-libscenefx-0.5.so scenefx0.5-0.5_1
-```
-
 ## Apply them (idempotent)
 
 Run from the root of your void-packages checkout. It replaces the line if the
@@ -63,14 +57,13 @@ libhyprutils.so.13 hyprutils-0.14.2_1
 libhyprwire.so.3 hyprwire-0.3.1_1
 libhyprtoolkit.so.8 hyprtoolkit-0.8.0_1
 liblua5.5.so.5.5 lua55-5.5.0_1
-libscenefx-0.5.so scenefx0.5-0.5_1
 EOF
 ```
 
 Check the result with:
 
 ```sh
-grep -E '^(libaquamarine|libhypr|liblua5.5|libscenefx)' common/shlibs
+grep -E '^(libaquamarine|libhypr|liblua5.5)' common/shlibs
 ```
 
 The same file is used for glibc and musl builds; nothing extra is needed for
@@ -87,8 +80,8 @@ musl.
   the line and revbump those templates. Example: `hyprtoolkit` 0.7.0 -> 0.8.0
   changed `libhyprtoolkit.so.7` to `libhyprtoolkit.so.8`.
 - Whenever you update one of the templates listed above, re-check this file
-  (the `libaquamarine`, `libhypr*` and `libscenefx` entries follow the
-  versions in `hyprland/*/template` and `srcpkgs/scenefx0.5/template`).
+  (the `libaquamarine` and `libhypr*` entries follow the versions in
+  `hyprland/*/template`).
 
 ## Notes
 

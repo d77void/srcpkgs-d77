@@ -1,7 +1,7 @@
 # Template file for 'wasp'
 pkgname=wasp
 version=0.13.3
-revision=1
+revision=2
 build_style=gnu-makefile
 # config.mk derives VERSION from `git describe`, which a release tarball
 # can't answer (inside xbps-src it picks up an unrelated repo instead).
@@ -9,8 +9,11 @@ make_build_args="VERSION=${version}"
 hostmakedepends="pkg-config wayland-devel wayland-protocols"
 makedepends="libinput-devel wayland-devel wlroots0.20-devel
  libxkbcommon-devel libxcb-devel xcb-util-wm-devel lua54-devel
- scenefx0.5-devel fcft-devel pixman-devel tllist"
+ scenefx-devel fcft-devel pixman-devel tllist"
 depends="xorg-server-xwayland"
+# scenefx0.5 was the d77 build of what Void now ships as scenefx 0.5; both own
+# the same library, so drop the old package on upgrade.
+replaces="scenefx0.5>=0"
 conf_files="/etc/xdg-desktop-portal/wasp-portals.conf"
 short_desc="Lua-configurable Wayland compositor based on dwl/wlroots"
 maintainer="Daniel Azevedo <daniazevedo77@posteo.net>"
