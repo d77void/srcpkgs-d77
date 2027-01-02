@@ -1,7 +1,7 @@
 # Template file for 'hyprshade'
 pkgname=hyprshade
 version=5.0.0
-revision=1
+revision=2
 build_style=python3-pep517
 hostmakedepends="hatchling hatch-vcs"
 depends="hyprland python3-click python3-more-itertools util-linux"
